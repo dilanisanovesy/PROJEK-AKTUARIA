@@ -1,0 +1,734 @@
+import customtkinter as ctk
+from tkinter import ttk, messagebox
+import matplotlib.pyplot as plt
+
+# ======================================================
+# PENGATURAN TAMPILAN
+# ======================================================
+ctk.set_appearance_mode("dark")
+ctk.set_default_color_theme("blue")
+
+# ======================================================
+# WINDOW
+# ======================================================
+app = ctk.CTk()
+
+app.title("ACTUCALC - Simulasi Amortisasi Pinjaman")
+app.geometry("1500x850")
+
+# ======================================================
+# FORMAT RUPIAH
+# ======================================================
+def format_rupiah(angka):
+
+    return "Rp {:,.0f}".format(angka).replace(",", ".")
+
+# ======================================================
+# SIDEBAR
+# ======================================================
+sidebar = ctk.CTkFrame(
+    app,
+    width=250,
+    corner_radius=0
+)
+
+sidebar.pack(
+    side="left",
+    fill="y"
+)
+
+# ======================================================
+# MAIN FRAME
+# ======================================================
+main_frame = ctk.CTkFrame(app)
+
+main_frame.pack(
+    side="right",
+    expand=True,
+    fill="both"
+)
+
+# ======================================================
+# JUDUL
+# ======================================================
+judul = ctk.CTkLabel(
+    sidebar,
+    text="ACTUCALC",
+    font=("Arial", 34, "bold")
+)
+
+judul.pack(pady=(40, 10))
+
+subjudul = ctk.CTkLabel(
+    sidebar,
+    text="Simulasi\nAmortisasi Pinjaman",
+    font=("Arial", 18),
+    justify="center"
+)
+
+subjudul.pack(pady=(0, 30))
+
+# ======================================================
+# MENU
+# ======================================================
+btn_about = ctk.CTkButton(
+    sidebar,
+    text="ℹ️ Tentang Aplikasi",
+    width=200,
+    command=lambda: messagebox.showinfo(
+        "Tentang",
+        "ACTUCALC\n\n"
+        "Aplikasi simulasi amortisasi pinjaman\n"
+        "berbasis Python.\n\n"
+        "Fitur:\n"
+        "- Perhitungan amortisasi\n"
+        "- Tabel amortisasi\n"
+        "- Grafik pinjaman\n"
+        "- Laporan pinjaman"
+    )
+)
+
+btn_about.pack(pady=10)
+
+btn_exit = ctk.CTkButton(
+    sidebar,
+    text="❌ Keluar",
+    width=200,
+    fg_color="red",
+    hover_color="darkred",
+    command=app.destroy
+)
+
+btn_exit.pack(pady=10)
+
+# ======================================================
+# IDENTITAS
+# ======================================================
+footer = ctk.CTkLabel(
+    sidebar,
+    text="""
+Nama:
+Dilanisa Novesy Triananda
+
+NIM:
+2310432012
+
+Aplikasi Matematika Aktuaria
+2026
+""",
+    font=("Arial", 12),
+    justify="left",
+    text_color="gray"
+)
+
+footer.pack(side="bottom", pady=20)
+
+# ======================================================
+# HEADER
+# ======================================================
+header = ctk.CTkLabel(
+    main_frame,
+    text="SIMULASI AMORTISASI PINJAMAN",
+    font=("Arial", 30, "bold")
+)
+
+header.pack(pady=(20, 10))
+
+# ======================================================
+# DESKRIPSI
+# ======================================================
+deskripsi = ctk.CTkLabel(
+    main_frame,
+    text="Aplikasi untuk menghitung tabel amortisasi pinjaman menggunakan metode anuitas.",
+    font=("Arial", 14)
+)
+
+deskripsi.pack(pady=(0, 20))
+
+# ======================================================
+# FRAME INPUT
+# ======================================================
+frame_input = ctk.CTkFrame(main_frame)
+
+frame_input.pack(
+    padx=20,
+    pady=10,
+    fill="x"
+)
+
+# ======================================================
+# KATEGORI
+# ======================================================
+label_kategori = ctk.CTkLabel(
+    frame_input,
+    text="Kategori Pinjaman"
+)
+
+label_kategori.grid(
+    row=0,
+    column=0,
+    padx=20,
+    pady=20
+)
+
+combo_kategori = ctk.CTkComboBox(
+    frame_input,
+    values=[
+        "KPR Rumah",
+        "Kredit Kendaraan",
+        "Pendidikan",
+        "Usaha",
+        "Lainnya"
+    ],
+    width=220
+)
+
+combo_kategori.grid(
+    row=0,
+    column=1,
+    padx=20,
+    pady=20
+)
+
+combo_kategori.set("KPR Rumah")
+
+# ======================================================
+# JUMLAH PINJAMAN
+# ======================================================
+label_pinjaman = ctk.CTkLabel(
+    frame_input,
+    text="Jumlah Pinjaman (Rp)"
+)
+
+label_pinjaman.grid(
+    row=0,
+    column=2,
+    padx=20,
+    pady=20
+)
+
+entry_pinjaman = ctk.CTkEntry(
+    frame_input,
+    width=220,
+    placeholder_text="Contoh: 500000000"
+)
+
+entry_pinjaman.grid(
+    row=0,
+    column=3,
+    padx=20,
+    pady=20
+)
+
+# ======================================================
+# BUNGA
+# ======================================================
+label_bunga = ctk.CTkLabel(
+    frame_input,
+    text="Bunga Tahunan (%)"
+)
+
+label_bunga.grid(
+    row=1,
+    column=0,
+    padx=20,
+    pady=20
+)
+
+entry_bunga = ctk.CTkEntry(
+    frame_input,
+    width=220,
+    placeholder_text="Contoh: 10"
+)
+
+entry_bunga.grid(
+    row=1,
+    column=1,
+    padx=20,
+    pady=20
+)
+
+# ======================================================
+# TENOR
+# ======================================================
+label_tenor = ctk.CTkLabel(
+    frame_input,
+    text="Tenor (Tahun)"
+)
+
+label_tenor.grid(
+    row=1,
+    column=2,
+    padx=20,
+    pady=20
+)
+
+entry_tenor = ctk.CTkEntry(
+    frame_input,
+    width=220,
+    placeholder_text="Contoh: 20"
+)
+
+entry_tenor.grid(
+    row=1,
+    column=3,
+    padx=20,
+    pady=20
+)
+
+# ======================================================
+# FRAME BUTTON
+# ======================================================
+frame_button = ctk.CTkFrame(main_frame)
+
+frame_button.pack(
+    pady=10
+)
+
+# ======================================================
+# FRAME TABEL
+# ======================================================
+frame_tabel = ctk.CTkFrame(main_frame)
+
+frame_tabel.pack(
+    padx=20,
+    pady=10,
+    fill="both",
+    expand=True
+)
+
+# ======================================================
+# SCROLLBAR
+# ======================================================
+scroll_y = ttk.Scrollbar(frame_tabel)
+
+scroll_y.pack(
+    side="right",
+    fill="y"
+)
+
+# ======================================================
+# STYLE TABEL
+# ======================================================
+style = ttk.Style()
+
+style.theme_use("default")
+
+style.configure(
+    "Treeview",
+    background="#2b2b2b",
+    foreground="white",
+    rowheight=30,
+    fieldbackground="#2b2b2b",
+    bordercolor="gray",
+    borderwidth=1
+)
+
+style.configure(
+    "Treeview.Heading",
+    font=("Arial", 12, "bold")
+)
+
+# ======================================================
+# TABEL
+# ======================================================
+tree = ttk.Treeview(
+    frame_tabel,
+    yscrollcommand=scroll_y.set,
+    columns=(
+        "bulan",
+        "cicilan",
+        "bunga",
+        "pokok",
+        "saldo"
+    ),
+    show="headings",
+    height=20
+)
+
+tree.pack(
+    fill="both",
+    expand=True
+)
+
+scroll_y.config(command=tree.yview)
+
+# ======================================================
+# HEADER TABEL
+# ======================================================
+tree.heading("bulan", text="Bulan")
+tree.heading("cicilan", text="Cicilan")
+tree.heading("bunga", text="Bunga")
+tree.heading("pokok", text="Pokok")
+tree.heading("saldo", text="Sisa Pinjaman")
+
+# ======================================================
+# UKURAN KOLOM
+# ======================================================
+tree.column("bulan", width=90, anchor="center")
+tree.column("cicilan", width=220, anchor="center")
+tree.column("bunga", width=220, anchor="center")
+tree.column("pokok", width=220, anchor="center")
+tree.column("saldo", width=260, anchor="center")
+
+# ======================================================
+# HITUNG AMORTISASI
+# ======================================================
+def hitung_amortisasi():
+
+    try:
+
+        P = float(entry_pinjaman.get())
+
+        bunga_input = float(entry_bunga.get())
+
+        tahun = int(entry_tenor.get())
+
+        if P <= 0 or bunga_input <= 0 or tahun <= 0:
+
+            messagebox.showerror(
+                "Error",
+                "Input harus lebih dari 0!"
+            )
+
+            return
+
+        bunga_tahun = bunga_input / 100
+
+        i = bunga_tahun / 12
+
+        n = tahun * 12
+
+        # RUMUS ANUITAS
+        A = P * (i / (1 - (1 + i) ** (-n)))
+
+        # HAPUS DATA LAMA
+        for item in tree.get_children():
+
+            tree.delete(item)
+
+        saldo = P
+
+        # ISI TABEL
+        for bulan in range(1, n + 1):
+
+            bunga = saldo * i
+
+            pokok = A - bunga
+
+            saldo -= pokok
+
+            if saldo < 0:
+
+                saldo = 0
+
+            tree.insert(
+                "",
+                "end",
+                values=(
+                    bulan,
+                    format_rupiah(A),
+                    format_rupiah(bunga),
+                    format_rupiah(pokok),
+                    format_rupiah(saldo)
+                )
+            )
+
+    
+
+    except:
+
+        messagebox.showerror(
+            "Error",
+            "Masukkan data dengan benar!"
+        )
+
+# ======================================================
+# GRAFIK
+# ======================================================
+def lihat_grafik():
+
+    try:
+
+        P = float(entry_pinjaman.get())
+
+        bunga_tahun = float(entry_bunga.get()) / 100
+
+        tahun = int(entry_tenor.get())
+
+        i = bunga_tahun / 12
+
+        n = tahun * 12
+
+        A = P * (i / (1 - (1 + i) ** (-n)))
+
+        saldo = P
+
+        bulan_list = []
+        saldo_list = []
+        bunga_list = []
+        pokok_list = []
+
+        for bulan in range(1, n + 1):
+
+            bunga = saldo * i
+
+            pokok = A - bunga
+
+            saldo -= pokok
+
+            if saldo < 0:
+
+                saldo = 0
+
+            bulan_list.append(bulan)
+
+            saldo_list.append(saldo)
+
+            bunga_list.append(bunga)
+
+            pokok_list.append(pokok)
+
+        fig, ax = plt.subplots(
+            1,
+            2,
+            figsize=(14, 5)
+        )
+
+        # GRAFIK SALDO
+        ax[0].plot(
+            bulan_list,
+            saldo_list
+        )
+
+        ax[0].set_title("Grafik Sisa Pinjaman")
+
+        ax[0].set_xlabel("Bulan")
+
+        ax[0].set_ylabel("Sisa Pinjaman")
+
+        ax[0].grid(True)
+
+        # GRAFIK BUNGA VS POKOK
+        ax[1].plot(
+            bulan_list,
+            bunga_list,
+            label="Bunga"
+        )
+
+        ax[1].plot(
+            bulan_list,
+            pokok_list,
+            label="Pokok"
+        )
+
+        ax[1].set_title("Grafik Bunga vs Pokok")
+
+        ax[1].set_xlabel("Bulan")
+
+        ax[1].set_ylabel("Nominal")
+
+        ax[1].legend()
+
+        ax[1].grid(True)
+
+        plt.tight_layout()
+
+        plt.show()
+
+    except:
+
+        messagebox.showerror(
+            "Error",
+            "Masukkan data terlebih dahulu!"
+        )
+
+# ======================================================
+# LAPORAN PINJAMAN
+# ======================================================
+def laporan_pinjaman():
+
+    try:
+
+        kategori = combo_kategori.get()
+
+        P = float(entry_pinjaman.get())
+
+        bunga_input = float(entry_bunga.get())
+
+        tahun = int(entry_tenor.get())
+
+        bunga_tahun = bunga_input / 100
+
+        i = bunga_tahun / 12
+
+        n = tahun * 12
+
+        A = P * (i / (1 - (1 + i) ** (-n)))
+
+        total_pembayaran = A * n
+
+        total_bunga = total_pembayaran - P
+
+        laporan = f"""
+========================================================
+                LAPORAN PINJAMAN
+========================================================
+
+Kategori Pinjaman : {kategori}
+
+Jumlah Pinjaman   : {format_rupiah(P)}
+
+Bunga Tahunan     : {bunga_input}%
+
+Tenor             : {tahun} Tahun
+
+--------------------------------------------------------
+
+Cicilan per Bulan : {format_rupiah(A)}
+
+Total Pembayaran  : {format_rupiah(total_pembayaran)}
+
+Total Bunga       : {format_rupiah(total_bunga)}
+
+--------------------------------------------------------
+
+Metode:
+Amortisasi Anuitas
+
+========================================================
+"""
+
+        # WINDOW BARU
+        window_laporan = ctk.CTkToplevel(app)
+        
+        window_laporan.title("Laporan Pinjaman")
+        
+        window_laporan.geometry("700x500")
+        
+        # BIKIN WINDOW TETAP MUNCUL
+         
+        window_laporan.focus()
+        
+        window_laporan.grab_set()
+        
+        window_laporan.attributes("-topmost", True)
+
+        textbox = ctk.CTkTextbox(
+            window_laporan,
+            font=("Consolas", 14)
+        )
+
+        textbox.pack(
+            expand=True,
+            fill="both",
+            padx=20,
+            pady=20
+        )
+
+        textbox.insert(
+            "1.0",
+            laporan
+        )
+
+    except:
+
+        messagebox.showerror(
+            "Error",
+            "Masukkan data terlebih dahulu!"
+        )
+
+# ======================================================
+# RESET
+# ======================================================
+def reset():
+
+    entry_pinjaman.delete(0, "end")
+
+    entry_bunga.delete(0, "end")
+
+    entry_tenor.delete(0, "end")
+
+    for item in tree.get_children():
+
+        tree.delete(item)
+
+# ======================================================
+# BUTTON HITUNG
+# ======================================================
+btn_hitung = ctk.CTkButton(
+    frame_button,
+    text="Hitung Amortisasi",
+    command=hitung_amortisasi,
+    width=220,
+    height=45,
+    font=("Arial", 16, "bold")
+)
+
+btn_hitung.grid(
+    row=0,
+    column=0,
+    padx=10
+)
+
+# ======================================================
+# BUTTON RESET
+# ======================================================
+btn_reset = ctk.CTkButton(
+    frame_button,
+    text="Reset",
+    command=reset,
+    width=150,
+    height=45,
+    fg_color="red",
+    hover_color="darkred"
+)
+
+btn_reset.grid(
+    row=0,
+    column=1,
+    padx=10
+)
+
+# ======================================================
+# BUTTON GRAFIK
+# ======================================================
+btn_grafik = ctk.CTkButton(
+    frame_button,
+    text="Lihat Grafik",
+    command=lihat_grafik,
+    width=180,
+    height=45,
+    fg_color="green",
+    hover_color="darkgreen"
+)
+
+btn_grafik.grid(
+    row=0,
+    column=2,
+    padx=10
+)
+
+# ======================================================
+# BUTTON LAPORAN
+# ======================================================
+btn_laporan = ctk.CTkButton(
+    frame_button,
+    text="Laporan Pinjaman",
+    command=laporan_pinjaman,
+    width=220,
+    height=45,
+    fg_color="#8B5CF6",
+    hover_color="#7C3AED"
+)
+
+btn_laporan.grid(
+    row=0,
+    column=3,
+    padx=10
+)
+
+# ======================================================
+# RUN APP
+# ======================================================
+app.mainloop()
